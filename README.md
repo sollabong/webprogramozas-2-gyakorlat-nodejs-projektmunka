@@ -30,6 +30,19 @@ A kiindulópont a gyakorlat **Autentikáció** fejezetének megoldása:
 - szerepkörök: látogató, regisztrált felhasználó (`user`), `admin`
 - munkamenetek tárolása MongoDB-ben (`connect-mongo`)
 
+## Adatbázis (Moziműsor)
+
+A választott adatbázis 3 táblája Mongoose modellként (ODM):
+
+| Modell | Kollekció | Mezők |
+| --- | --- | --- |
+| `Mozi` | `mozik` | moziazon, mozinev, irszam, cim, telefon |
+| `Film` | `filmek` | fkod, filmcim, szines, szinkron, szarmazas, mufaj, hossz |
+| `Hely` | `helyek` | fkod, moziazon, film (→ Film), mozi (→ Mozi) |
+
+A `Hely` kapcsolja össze a filmeket a mozikkal (melyik mozi melyik filmet vetíti),
+a `film` és `mozi` mezők hivatkozások, így `populate()`-tel lekérdezhetők.
+
 ## Futtatás helyben
 
 ```bash
