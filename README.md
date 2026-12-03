@@ -43,8 +43,22 @@ A lefordított CSS a `frontend/public/css/styles.css`, a saját módosítások (
 a `frontend/public/css/custom.css`-ben vannak, hogy a téma fájlját ne kelljen átírni.
 A navbar a főoldalon átlátszó, az aloldalakon fehér, ezt a `frontend/public/js/scripts.js` állítja.
 
-A főoldali háttérkép az Unsplash-ről van (ingyenes Unsplash licenc):
-https://images.unsplash.com/photo-1489599849927-2ee91cede3ba
+A képek az Unsplash-ről vannak (ingyenes Unsplash licenc), a `frontend/public/img` mappában:
+
+- háttérkép (`mozi-hatter.jpg`): https://images.unsplash.com/photo-1489599849927-2ee91cede3ba
+- galéria (`galeria/`): photo-1440404653325-ab127d49abc1, photo-1478720568477-152d9b164e26,
+  photo-1517604931442-7e0c8ed2963c, photo-1536440136628-849c177e76a1, photo-1585647347483-22b66260dfff,
+  photo-1595769816263-9b910be24d5f (mind `https://images.unsplash.com/` alatt)
+
+## Főoldal
+
+A téma felépítését követi: teljes képernyős fejléc, piros "Miről szól az oldal?" sáv, statisztikák, képgaléria,
+a menüpontok rövid bemutatása, végül a legtöbb filmet vetítő 5 mozi.
+
+A számok és a top lista élőben jönnek az adatbázisból (`backend/controllers/mainController.js`):
+a darabszámok `countDocuments()` / `distinct()` hívásokkal, a top mozik egy aggregációval
+(a `helyek` csoportosítása mozinként, majd `$lookup` a `mozik` kollekcióra). A lekérdezések `Promise.all`-lal
+párhuzamosan futnak.
 
 Minden oldal alján ott vannak a készítők nevei és Neptun kódjai (`frontend/views/partials/footer.ejs`).
 

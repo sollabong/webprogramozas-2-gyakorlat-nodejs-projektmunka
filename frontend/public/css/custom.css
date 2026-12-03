@@ -23,6 +23,10 @@ hr.divider {
     background-color: var(--mozi-piros);
 }
 
+hr.divider.divider-light {
+    background-color: #fff;
+}
+
 #mainNav .navbar-nav .nav-item .nav-link:hover,
 #mainNav.navbar-shrink .navbar-nav .nav-item .nav-link:hover,
 #mainNav.navbar-shrink .navbar-brand:hover {

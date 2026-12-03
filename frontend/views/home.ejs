@@ -1,4 +1,21 @@
+<%
+const galeria = [
+    { kep: "filmtekercsek", cim: "Klasszikusok", szoveg: "Régi kedvencek újra a vásznon" },
+    { kep: "vetito", cim: "Art mozik", szoveg: "Kisebb termek, különleges műsor" },
+    { kep: "kozonseg", cim: "Premierek", szoveg: "Teltházas esték a nagy termekben" },
+    { kep: "mozi-bejarat", cim: "Mozik", szoveg: "Budapest minden kerületéből" },
+    { kep: "popcorn", cim: "Hangulat", szoveg: "Popcorn nélkül nem az igazi" },
+    { kep: "vaszon", cim: "Vetítések", szoveg: "Melyik film hol megy?" }
+];
+const funkciok = [
+    { ikon: "bi-database", cim: "Adatbázis", szoveg: "Mozik, filmek és hogy melyik filmet hol vetítik." },
+    { ikon: "bi-bar-chart", cim: "Diagram", szoveg: "Statisztikák a filmekről, grafikonon." },
+    { ikon: "bi-envelope", cim: "Kapcsolat", szoveg: "Írj nekünk, ha kérdésed vagy ötleted van." },
+    { ikon: "bi-chat-left-text", cim: "Üzenetek", szoveg: "Bejelentkezve az elküldött üzenetek is láthatók." }
+];
+%>
 <%- include("partials/header") %>
+
 <header class="masthead">
     <div class="container px-4 px-lg-5 h-100">
         <div class="row gx-4 gx-lg-5 h-100 align-items-center justify-content-center text-center">
@@ -8,12 +25,112 @@
             </div>
             <div class="col-lg-8 align-self-baseline">
                 <%- include("partials/message") %>
-                <p class="text-white-75 mb-5">Budapesti mozik és filmek egy helyen.</p>
-                <% if (!user) { %>
-                    <a class="btn btn-primary btn-xl" href="/register">Regisztráció</a>
-                <% } %>
+                <p class="text-white-75 mb-5">Budapesti mozik és filmek egy helyen. Nézd meg, melyik film melyik moziban fut, és válaszd ki az esti programot!</p>
+                <a class="btn btn-primary btn-xl" href="#rolunk">Tovább</a>
             </div>
         </div>
     </div>
 </header>
+
+<section class="page-section bg-primary" id="rolunk">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="text-white mt-0">Miről szól az oldal?</h2>
+                <hr class="divider divider-light">
+                <p class="text-white-75 mb-4">
+                    A Moziműsor a budapesti mozik kínálatát gyűjti össze: multiplexeket, art mozikat, kulturális központokat.
+                    Minden filmnél látszik a műfaj, a hossz, a származás, és hogy szinkronos vagy feliratos-e.
+                </p>
+                <% if (!user) { %>
+                    <a class="btn btn-light btn-xl" href="/register">Regisztrálok</a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section" id="szamok">
+    <div class="container px-4 px-lg-5">
+        <h2 class="text-center mt-0">Számokban</h2>
+        <hr class="divider">
+        <div class="row gx-4 gx-lg-5 text-center">
+            <div class="col-6 col-lg-3 mb-4">
+                <div class="display-5 fw-bold text-primary"><%= stats.moziDb %></div>
+                <div class="text-muted">mozi</div>
+            </div>
+            <div class="col-6 col-lg-3 mb-4">
+                <div class="display-5 fw-bold text-primary"><%= stats.filmDb %></div>
+                <div class="text-muted">film</div>
+            </div>
+            <div class="col-6 col-lg-3 mb-4">
+                <div class="display-5 fw-bold text-primary"><%= stats.vetitesDb %></div>
+                <div class="text-muted">vetítési hely</div>
+            </div>
+            <div class="col-6 col-lg-3 mb-4">
+                <div class="display-5 fw-bold text-primary"><%= stats.mufajDb %></div>
+                <div class="text-muted">műfaj</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="portfolio">
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <% galeria.forEach(g => { %>
+                <div class="col-lg-4 col-sm-6">
+                    <div class="portfolio-box">
+                        <img class="img-fluid" src="/img/galeria/<%= g.kep %>.jpg" alt="<%= g.cim %>">
+                        <div class="portfolio-box-caption">
+                            <div class="project-category text-white-50"><%= g.cim %></div>
+                            <div class="project-name"><%= g.szoveg %></div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</div>
+
+<section class="page-section" id="funkciok">
+    <div class="container px-4 px-lg-5">
+        <h2 class="text-center mt-0">Mit találsz itt?</h2>
+        <hr class="divider">
+        <div class="row gx-4 gx-lg-5">
+            <% funkciok.forEach(f => { %>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <div class="mt-5">
+                        <div class="mb-2"><i class="bi <%= f.ikon %> fs-1 text-primary"></i></div>
+                        <h3 class="h4 mb-2"><%= f.cim %></h3>
+                        <p class="text-muted mb-0"><%= f.szoveg %></p>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</section>
+
+<section class="page-section bg-dark text-white" id="top-mozik">
+    <div class="container px-4 px-lg-5">
+        <h2 class="text-center mt-0">Itt van a legtöbb film</h2>
+        <hr class="divider">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <ol class="list-group list-group-numbered">
+                    <% topMozik.forEach(m => { %>
+                        <li class="list-group-item list-group-item-dark d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold"><%= m.mozinev %></div>
+                                <small><%= m.cim %></small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill"><%= m.filmekSzama %> film</span>
+                        </li>
+                    <% }) %>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
 <%- include("partials/footer") %>
