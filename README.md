@@ -3,6 +3,18 @@
 Szerver oldali webalkalmazás NodeJS-ben (Express, EJS, Mongoose), a **Moziműsor** adatbázis alapján.
 Tárhely: Render.com, adatbázis: MongoDB Atlas.
 
+**Élő oldal:** https://webprogramozas-2-gyakorlat-nodejs.onrender.com
+
+## Telepítés (Render.com + MongoDB Atlas)
+
+- **MongoDB Atlas:** ingyenes M0 cluster (AWS, `mozimusor` projekt), adatbázis neve: `mozimusor`.
+  A Network Access listában a `0.0.0.0/0` engedélyezve van, hogy a Render is elérje.
+- **Render.com:** Web Service a GitHub repóból (`main` branch), Free csomag, Frankfurt régió.
+  - Build Command: `npm install`
+  - Start Command: `npm start`
+  - Környezeti változók: `MONGO_URI`, `SESSION_SECRET`
+- Minden push a `main` branchre automatikusan újratelepíti az oldalt.
+
 ## Készítők
 
 | Név | Neptun kód | GitHub |
