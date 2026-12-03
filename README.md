@@ -43,6 +43,18 @@ A választott adatbázis 3 táblája Mongoose modellként (ODM):
 A `Hely` kapcsolja össze a filmeket a mozikkal (melyik mozi melyik filmet vetíti),
 a `film` és `mozi` mezők hivatkozások, így `populate()`-tel lekérdezhetők.
 
+### Adatok importálása
+
+Az eredeti tabulátorral tagolt fájlok UTF-8 kódolással a `data/` mappában vannak
+(`mozi.txt`, `film.txt`, `hely.txt`). Az importálás:
+
+```bash
+npm run seed
+```
+
+A `seed.js` kiüríti a 3 kollekciót, majd újra feltölti őket (42 mozi, 154 film, 355 hely).
+A `szines` mező az eredeti `-1` / `0` értékekből `true` / `false` lesz.
+
 ## Futtatás helyben
 
 ```bash

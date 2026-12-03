@@ -4,7 +4,8 @@
   "description": "Web-programozás II gyakorlat beadandó - Moziműsor (NodeJS, Express, MongoDB)",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "seed": "node seed.js"
   },
   "engines": {
     "node": ">=20"
