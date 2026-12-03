@@ -1,4 +1,5 @@
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "../.env") });
 const express = require("express");
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
@@ -6,8 +7,9 @@ const connectDB = require("./config/db");
 const app = express();
 connectDB();
 app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "../frontend/views"));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "../frontend/public")));
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,

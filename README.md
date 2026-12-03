@@ -10,6 +10,27 @@ Készítők:
 - Soltész-Kéri Gábor János (D0345Y) - GitHub: sollabong
 - Marton Tamás (S70LPH) - GitHub: TumzunAGozi
 
+## Mappaszerkezet
+
+Egy Express alkalmazás, szerver oldali rendereléssel (EJS), de a kódot szétválasztottuk:
+
+```
+backend/
+  app.js          Express app, session, útvonalak bekötése
+  config/         adatbázis kapcsolat
+  controllers/    oldalak logikája
+  middleware/     jogosultság ellenőrzés
+  models/         Mongoose modellek
+  routes/         útvonalak
+  scripts/        seed és admin létrehozó script
+  data/           a Moziműsor adatfájljai
+frontend/
+  views/          EJS sablonok (partials: fejléc, lábléc, üzenetek)
+  public/         CSS, JS, képek
+```
+
+A `package.json` a gyökérben van, az `npm start` a `backend/app.js`-t indítja.
+
 ## Kiindulás
 
 A gyakorlat Autentikáció fejezetének megoldásából indultunk: regisztráció, bejelentkezés, kijelentkezés
@@ -18,14 +39,14 @@ bcrypt-tel hashelt jelszóval, `user` és `admin` szerepkör, a sessionök a Mon
 ## Téma
 
 [Start Bootstrap - Creative](https://startbootstrap.com/theme/creative) (Bootstrap 5, MIT licenc).
-A lefordított CSS a `public/css/styles.css`, a saját módosítások (piros színvilág, aloldalak elrendezése)
-a `public/css/custom.css`-ben vannak, hogy a téma fájlját ne kelljen átírni.
-A navbar a főoldalon átlátszó, az aloldalakon fehér, ezt a `public/js/scripts.js` állítja.
+A lefordított CSS a `frontend/public/css/styles.css`, a saját módosítások (piros színvilág, aloldalak elrendezése)
+a `frontend/public/css/custom.css`-ben vannak, hogy a téma fájlját ne kelljen átírni.
+A navbar a főoldalon átlátszó, az aloldalakon fehér, ezt a `frontend/public/js/scripts.js` állítja.
 
 A főoldali háttérkép az Unsplash-ről van (ingyenes Unsplash licenc):
 https://images.unsplash.com/photo-1489599849927-2ee91cede3ba
 
-Minden oldal alján ott vannak a készítők nevei és Neptun kódjai (`views/partials/footer.ejs`).
+Minden oldal alján ott vannak a készítők nevei és Neptun kódjai (`frontend/views/partials/footer.ejs`).
 
 ## Adatbázis
 
@@ -40,13 +61,13 @@ A `Hely` köti össze a filmeket a mozikkal (melyik moziban melyik filmet adják
 
 ### Adatok importálása
 
-Az eredeti tabulátorral tagolt fájlok UTF-8-ra konvertálva a `data/` mappában vannak. Importálás:
+Az eredeti tabulátorral tagolt fájlok UTF-8-ra konvertálva a `backend/data/` mappában vannak. Importálás:
 
 ```
 npm run seed
 ```
 
-A `seed.js` kiüríti a 3 kollekciót és újratölti őket (42 mozi, 154 film, 355 hely).
+A `backend/scripts/seed.js` kiüríti a 3 kollekciót és újratölti őket (42 mozi, 154 film, 355 hely).
 Az eredeti `szines` mező Accessből jött (-1 / 0), ebből `true` / `false` lett.
 
 ## Futtatás helyben
@@ -71,8 +92,8 @@ Alapból a 3000-es porton indul, ez a `PORT` változóval átírható.
 ## Szerepkörök
 
 Három szint van: látogató (nincs bejelentkezve), regisztrált felhasználó (`user`) és `admin`.
-A menü szerepkör szerint jelenik meg (`views/partials/header.ejs`), de a védelem a szerveren van,
-a `middleware/auth.js`-ben:
+A menü szerepkör szerint jelenik meg (`frontend/views/partials/header.ejs`), de a védelem a szerveren van,
+a `backend/middleware/auth.js`-ben:
 
 - `isLoggedIn` - csak bejelentkezve (pl. Profil, később Üzenetek)
 - `isAdmin` - csak adminnak (később CRUD)

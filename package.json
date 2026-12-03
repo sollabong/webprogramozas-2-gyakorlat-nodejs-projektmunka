@@ -2,11 +2,11 @@
   "name": "mozimusor",
   "version": "1.0.0",
   "description": "Web-programozás II gyakorlat beadandó - Moziműsor (NodeJS, Express, MongoDB)",
-  "main": "app.js",
+  "main": "backend/app.js",
   "scripts": {
-    "start": "node app.js",
-    "seed": "node seed.js",
-    "create-admin": "node scripts/create-admin.js"
+    "start": "node backend/app.js",
+    "seed": "node backend/scripts/seed.js",
+    "create-admin": "node backend/scripts/create-admin.js"
   },
   "engines": {
     "node": ">=20"

@@ -1,13 +1,13 @@
-require("dotenv").config();
+require("dotenv").config({ path: __dirname + "/../../.env" });
 
 const fs = require("fs");
 const mongoose = require("mongoose");
-const Mozi = require("./models/Mozi");
-const Film = require("./models/Film");
-const Hely = require("./models/Hely");
+const Mozi = require("../models/Mozi");
+const Film = require("../models/Film");
+const Hely = require("../models/Hely");
 
 function beolvas(fajlnev) {
-    const sorok = fs.readFileSync("./data/" + fajlnev, "utf8").split(/\r?\n/);
+    const sorok = fs.readFileSync(__dirname + "/../data/" + fajlnev, "utf8").split(/\r?\n/);
     const fejlec = sorok[0].split("\t");
     const eredmeny = [];
     for (let i = 1; i < sorok.length; i++) {
