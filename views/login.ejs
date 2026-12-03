@@ -5,19 +5,20 @@
             <div class="col-md-6 col-lg-4">
                 <div class="card shadow-sm">
                     <div class="card-body p-4">
-                        <h2 class="h4 mb-4 text-center">Login</h2>
+                        <h1 class="h4 mb-4 text-center">Bejelentkezés</h1>
                         <%- include("partials/message") %>
-                        <form method="POST">
+                        <form method="POST" action="/login">
                             <div class="mb-3">
-                                <label for="username" class="form-label">Username</label>
-                                <input id="username" name="username" class="form-control" required>
+                                <label for="username" class="form-label">Felhasználónév</label>
+                                <input id="username" name="username" class="form-control" autocomplete="username" required>
                             </div>
                             <div class="mb-4">
-                                <label for="password" class="form-label">Password</label>
-                                <input id="password" type="password" name="password" class="form-control" required>
+                                <label for="password" class="form-label">Jelszó</label>
+                                <input id="password" type="password" name="password" class="form-control" autocomplete="current-password" required>
                             </div>
-                            <button class="btn btn-primary w-100">Login</button>
+                            <button class="btn btn-primary w-100">Bejelentkezés</button>
                         </form>
+                        <p class="small text-center text-muted mt-3 mb-0">Még nincs fiókod? <a href="/register">Regisztrálj!</a></p>
                     </div>
                 </div>
             </div>

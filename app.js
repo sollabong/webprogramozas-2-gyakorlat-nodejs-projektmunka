@@ -17,8 +17,8 @@ app.use(session({
 app.use((req, res, next) => {
     res.locals.user = req.session.user;
     res.locals.currentPath = req.path;
-    res.locals.message = req.session.message || "";
-    req.session.message = "";
+    res.locals.flash = req.session.flash || null;
+    delete req.session.flash;
     next();
 });
 app.use("/", require("./routes/mainRouter"));

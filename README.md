@@ -68,10 +68,30 @@ Alapból a 3000-es porton indul, ez a `PORT` változóval átírható.
   Build: `npm install`, Start: `npm start`, környezeti változók: `MONGO_URI`, `SESSION_SECRET`.
 - A `main`-re pusholva a Render magától újratelepít.
 
+## Szerepkörök
+
+Három szint van: látogató (nincs bejelentkezve), regisztrált felhasználó (`user`) és `admin`.
+A menü szerepkör szerint jelenik meg (`views/partials/header.ejs`), de a védelem a szerveren van,
+a `middleware/auth.js`-ben:
+
+- `isLoggedIn` - csak bejelentkezve (pl. Profil, később Üzenetek)
+- `isAdmin` - csak adminnak (később CRUD)
+- `isGuest` - bejelentkezve a login és a regisztráció oldal nem érhető el
+
+Regisztrációkor mindig `user` szerepkör jön létre. Admint scripttel lehet létrehozni
+(ha már létezik ilyen nevű felhasználó, adminná teszi és átírja a jelszavát):
+
+```
+npm run create-admin -- <felhasznalonev> <jelszo>
+```
+
+A regisztráció szerver oldalon ellenőrzi az adatokat: felhasználónév 3-20 karakter (betű, szám, pont, aláhúzás),
+jelszó legalább 6 karakter, a két jelszónak egyeznie kell, a név nem lehet foglalt.
+Bejelentkezéskor új session id-t kap a felhasználó (`req.session.regenerate`).
+
 ## Oldalak
 
 - `/` - főoldal (mindenki)
-- `/register`, `/login` - regisztráció, bejelentkezés (nem bejelentkezett látogató)
+- `/register`, `/login` - regisztráció, bejelentkezés (csak látogató)
+- `/profil` - saját adatok (bejelentkezett felhasználó)
 - `/logout` - kijelentkezés
-- `/user` - bejelentkezett felhasználóknak
-- `/admin` - csak adminnak

@@ -1,0 +1,25 @@
+<%- include("partials/header") %>
+<main class="oldal">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <h1 class="h3 mb-4">Profil</h1>
+                <ul class="list-group shadow-sm">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Felhasználónév</span>
+                        <strong><%= user.username %></strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Szerepkör</span>
+                        <% if (user.role === "admin") { %>
+                            <span class="badge bg-primary">admin</span>
+                        <% } else { %>
+                            <span class="badge bg-secondary">regisztrált felhasználó</span>
+                        <% } %>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+<%- include("partials/footer") %>

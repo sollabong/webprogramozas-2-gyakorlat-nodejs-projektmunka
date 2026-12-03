@@ -1,21 +1,15 @@
 const router = require("express").Router();
-const controller = require("../controllers/mainController");
+const main = require("../controllers/mainController");
+const auth = require("../controllers/authController");
+const { isLoggedIn, isGuest } = require("../middleware/auth");
 
-isLoggedIn=(req,res,next)=>{
-    if(req.session.user){return next();}
-    res.redirect("/login");
-}
-isAdmin=(req,res,next)=>{
-    if(req.session.user && req.session.user.role==="admin"){return next();}
-    res.redirect("/");
-}
+router.get("/", main.homeIndex);
+router.get("/profil", isLoggedIn, main.profileIndex);
 
-router.get("/", controller.homeIndex);
-router.get("/register", controller.registerGet);
-router.post("/register", controller.registerPost);
-router.get("/login", controller.loginGet);
-router.post("/login", controller.loginPost);
-router.get("/logout", controller.logout);
-router.get("/user", isLoggedIn, controller.userIndex);
-router.get("/admin", isAdmin, controller.adminIndex);
+router.get("/register", isGuest, auth.registerGet);
+router.post("/register", isGuest, auth.registerPost);
+router.get("/login", isGuest, auth.loginGet);
+router.post("/login", isGuest, auth.loginPost);
+router.get("/logout", auth.logout);
+
 module.exports = router;
