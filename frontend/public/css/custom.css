@@ -57,3 +57,9 @@ header.masthead {
 .navbar-text {
     color: #6c757d;
 }
+
+.uzenet-szoveg {
+    white-space: pre-line;
+    min-width: 16rem;
+    max-width: 32rem;
+}

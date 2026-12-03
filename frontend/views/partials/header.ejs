@@ -3,6 +3,9 @@ const menu = [
     { href: "/", label: "Főoldal" },
     { href: "/kapcsolat", label: "Kapcsolat" }
 ];
+if (user) {
+    menu.push({ href: "/uzenetek", label: "Üzenetek" });
+}
 if (!user) {
     menu.push({ href: "/login", label: "Bejelentkezés" }, { href: "/register", label: "Regisztráció" });
 }
