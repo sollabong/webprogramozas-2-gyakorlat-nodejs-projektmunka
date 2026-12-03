@@ -1,82 +1,77 @@
-# Moziműsor – Web-programozás II gyakorlat beadandó (NodeJS)
+# Moziműsor
 
-Szerver oldali webalkalmazás NodeJS-ben (Express, EJS, Mongoose), a **Moziműsor** adatbázis alapján.
-Tárhely: Render.com, adatbázis: MongoDB Atlas.
+Web-programozás II gyakorlat beadandó. Szerver oldali webalkalmazás NodeJS-ben (Express + EJS + Mongoose),
+a Moziműsor adatbázisra építve. Az oldal a Render.com-on fut, az adatbázis MongoDB Atlasban van.
 
-**Élő oldal:** https://webprogramozas-2-gyakorlat-nodejs.onrender.com
+Élő oldal: https://webprogramozas-2-gyakorlat-nodejs.onrender.com
 
-## Telepítés (Render.com + MongoDB Atlas)
+Készítők:
 
-- **MongoDB Atlas:** ingyenes M0 cluster (AWS, `mozimusor` projekt), adatbázis neve: `mozimusor`.
-  A Network Access listában a `0.0.0.0/0` engedélyezve van, hogy a Render is elérje.
-- **Render.com:** Web Service a GitHub repóból (`main` branch), Free csomag, Frankfurt régió.
-  - Build Command: `npm install`
-  - Start Command: `npm start`
-  - Környezeti változók: `MONGO_URI`, `SESSION_SECRET`
-- Minden push a `main` branchre automatikusan újratelepíti az oldalt.
+- Soltész-Kéri Gábor János (D0345Y) - GitHub: sollabong
+- Marton Tamás (S70LPH) - GitHub: TumzunAGozi
 
-## Készítők
+## Kiindulás
 
-| Név | Neptun kód | GitHub |
-| --- | --- | --- |
-| Soltész-Kéri Gábor János | D0345Y | sollabong |
-| Marton Tamás | S70LPH | TumzunAGozi |
+A gyakorlat Autentikáció fejezetének megoldásából indultunk: regisztráció, bejelentkezés, kijelentkezés
+bcrypt-tel hashelt jelszóval, `user` és `admin` szerepkör, a sessionök a MongoDB-ben tárolódnak (connect-mongo).
 
-## Jelenlegi állapot
+## Téma
 
-A kiindulópont a gyakorlat **Autentikáció** fejezetének megoldása:
+[Start Bootstrap - Creative](https://startbootstrap.com/theme/creative) (Bootstrap 5, MIT licenc).
+A lefordított CSS a `public/css/styles.css`, a saját módosítások (piros színvilág, aloldalak elrendezése)
+a `public/css/custom.css`-ben vannak, hogy a téma fájlját ne kelljen átírni.
+A navbar a főoldalon átlátszó, az aloldalakon fehér, ezt a `public/js/scripts.js` állítja.
 
-- regisztráció, bejelentkezés, kijelentkezés (bcrypt jelszó hash)
-- szerepkörök: látogató, regisztrált felhasználó (`user`), `admin`
-- munkamenetek tárolása MongoDB-ben (`connect-mongo`)
+A főoldali háttérkép az Unsplash-ről van (ingyenes Unsplash licenc):
+https://images.unsplash.com/photo-1489599849927-2ee91cede3ba
 
-## Adatbázis (Moziműsor)
+Minden oldal alján ott vannak a készítők nevei és Neptun kódjai (`views/partials/footer.ejs`).
 
-A választott adatbázis 3 táblája Mongoose modellként (ODM):
+## Adatbázis
 
-| Modell | Kollekció | Mezők |
-| --- | --- | --- |
-| `Mozi` | `mozik` | moziazon, mozinev, irszam, cim, telefon |
-| `Film` | `filmek` | fkod, filmcim, szines, szinkron, szarmazas, mufaj, hossz |
-| `Hely` | `helyek` | fkod, moziazon, film (→ Film), mozi (→ Mozi) |
+A Moziműsor adatbázis 3 táblája, Mongoose modellekkel:
 
-A `Hely` kapcsolja össze a filmeket a mozikkal (melyik mozi melyik filmet vetíti),
-a `film` és `mozi` mezők hivatkozások, így `populate()`-tel lekérdezhetők.
+- `Mozi` (`mozik` kollekció): moziazon, mozinev, irszam, cim, telefon
+- `Film` (`filmek` kollekció): fkod, filmcim, szines, szinkron, szarmazas, mufaj, hossz
+- `Hely` (`helyek` kollekció): fkod, moziazon, valamint `film` és `mozi` hivatkozás
+
+A `Hely` köti össze a filmeket a mozikkal (melyik moziban melyik filmet adják), a hivatkozások miatt
+`populate()`-tel le lehet kérdezni.
 
 ### Adatok importálása
 
-Az eredeti tabulátorral tagolt fájlok UTF-8 kódolással a `data/` mappában vannak
-(`mozi.txt`, `film.txt`, `hely.txt`). Az importálás:
+Az eredeti tabulátorral tagolt fájlok UTF-8-ra konvertálva a `data/` mappában vannak. Importálás:
 
-```bash
+```
 npm run seed
 ```
 
-A `seed.js` kiüríti a 3 kollekciót, majd újra feltölti őket (42 mozi, 154 film, 355 hely).
-A `szines` mező az eredeti `-1` / `0` értékekből `true` / `false` lesz.
+A `seed.js` kiüríti a 3 kollekciót és újratölti őket (42 mozi, 154 film, 355 hely).
+Az eredeti `szines` mező Accessből jött (-1 / 0), ebből `true` / `false` lett.
 
 ## Futtatás helyben
 
-```bash
+```
 npm install
 cp .env.example .env
 npm start
 ```
 
-A `.env` fájlban meg kell adni:
+A `.env`-be a `MONGO_URI` (MongoDB kapcsolati sztring) és a `SESSION_SECRET` kell.
+Alapból a 3000-es porton indul, ez a `PORT` változóval átírható.
 
-- `MONGO_URI` – a MongoDB kapcsolati sztring (helyi vagy Atlas)
-- `SESSION_SECRET` – tetszőleges titkos szöveg
+## Telepítés
 
-Az alkalmazás a `PORT` környezeti változón indul, alapértelmezetten: http://localhost:3000
+- MongoDB Atlas: ingyenes M0 cluster, `mozimusor` adatbázis. A Network Access-ben a 0.0.0.0/0 engedélyezve van,
+  különben a Render nem éri el.
+- Render.com: Web Service a GitHub repóból (`main` branch), Free csomag, Frankfurt.
+  Build: `npm install`, Start: `npm start`, környezeti változók: `MONGO_URI`, `SESSION_SECRET`.
+- A `main`-re pusholva a Render magától újratelepít.
 
-## Útvonalak
+## Oldalak
 
-| Útvonal | Leírás | Ki látja |
-| --- | --- | --- |
-| `/` | Főoldal | mindenki |
-| `/register` | Regisztráció | mindenki |
-| `/login` | Bejelentkezés | mindenki |
-| `/logout` | Kijelentkezés | bejelentkezett |
-| `/user` | Felhasználói oldal | bejelentkezett |
-| `/admin` | Admin oldal | admin |
+- `/` - főoldal (mindenki)
+- `/register`, `/login` - regisztráció, bejelentkezés (nem bejelentkezett látogató)
+- `/logout` - kijelentkezés
+- `/user` - bejelentkezett felhasználóknak
+- `/admin` - csak adminnak
