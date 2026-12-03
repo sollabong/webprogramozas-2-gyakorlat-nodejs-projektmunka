@@ -1,0 +1,49 @@
+<%
+const fieldClass = (field) => "form-control" + (errors[field] ? " is-invalid" : "");
+%>
+<%- include("partials/header") %>
+<main class="oldal">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-lg-8 col-xl-6 text-center">
+                <h1 class="mt-0">Kapcsolat</h1>
+                <hr class="divider">
+                <p class="text-muted mb-5">Kérdésed van? Írj nekünk!</p>
+            </div>
+        </div>
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-lg-6">
+                <%- include("partials/message") %>
+                <% if (Object.keys(errors).length > 0) { %>
+                    <div class="alert alert-danger">Küldés előtt javítsd a pirossal jelölt mezőket.</div>
+                <% } %>
+                <form method="POST" action="/kapcsolat" novalidate>
+                    <div class="form-floating mb-3">
+                        <input class="<%= fieldClass("name") %>" id="name" name="name" type="text" placeholder="Név" value="<%= values.name %>">
+                        <label for="name">Név</label>
+                        <div class="invalid-feedback"><%= errors.name %></div>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="<%= fieldClass("email") %>" id="email" name="email" type="email" placeholder="E-mail" value="<%= values.email %>">
+                        <label for="email">E-mail cím</label>
+                        <div class="invalid-feedback"><%= errors.email %></div>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="<%= fieldClass("subject") %>" id="subject" name="subject" type="text" placeholder="Tárgy" value="<%= values.subject %>">
+                        <label for="subject">Tárgy</label>
+                        <div class="invalid-feedback"><%= errors.subject %></div>
+                    </div>
+                    <div class="form-floating mb-4">
+                        <textarea class="<%= fieldClass("text") %>" id="text" name="text" placeholder="Üzenet" style="height: 12rem"><%= values.text %></textarea>
+                        <label for="text">Üzenet</label>
+                        <div class="invalid-feedback"><%= errors.text %></div>
+                    </div>
+                    <div class="d-grid">
+                        <button class="btn btn-primary btn-xl" type="submit">Küldés</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+<%- include("partials/footer") %>

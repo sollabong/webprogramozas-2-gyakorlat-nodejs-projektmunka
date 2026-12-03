@@ -103,6 +103,22 @@ Alapból a 3000-es porton indul, ez a `PORT` változóval átírható.
   Build: `npm install`, Start: `npm start`, környezeti változók: `MONGO_URI`, `SESSION_SECRET`.
 - A `main`-re pusholva a Render magától újratelepít.
 
+## Kapcsolat
+
+A `/kapcsolat` oldalon bárki küldhet üzenetet (név, e-mail, tárgy, üzenet). Bejelentkezve a név előre ki van töltve.
+Az üzenetek a `Message` modellen keresztül az `uzenetek` kollekcióba kerülnek, a küldés idejét a Mongoose
+`timestamps` opciója menti (`createdAt`). Ha bejelentkezett felhasználó küldte, a `user` mezőben ott a hivatkozása.
+
+A validáció szerver oldali (`backend/controllers/contactController.js`):
+
+- név: 2-50 karakter
+- e-mail: formailag helyes cím
+- tárgy: 3-100 karakter
+- üzenet: 10-1000 karakter
+
+Az űrlapon `novalidate` van, hogy a böngésző ne fogja meg előre, így tényleg a szerver ellenőriz.
+Hiba esetén az oldal 400-as státusszal újra megjelenik a beírt adatokkal, a hibás mezők alatt a hibaüzenettel.
+
 ## Szerepkörök
 
 Három szint van: látogató (nincs bejelentkezve), regisztrált felhasználó (`user`) és `admin`.
@@ -128,5 +144,6 @@ Bejelentkezéskor új session id-t kap a felhasználó (`req.session.regenerate`
 
 - `/` - főoldal (mindenki)
 - `/register`, `/login` - regisztráció, bejelentkezés (csak látogató)
+- `/kapcsolat` - kapcsolat űrlap (mindenki)
 - `/profil` - saját adatok (bejelentkezett felhasználó)
 - `/logout` - kijelentkezés

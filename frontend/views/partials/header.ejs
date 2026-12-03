@@ -1,5 +1,8 @@
 <%
-const menu = [{ href: "/", label: "Főoldal" }];
+const menu = [
+    { href: "/", label: "Főoldal" },
+    { href: "/kapcsolat", label: "Kapcsolat" }
+];
 if (!user) {
     menu.push({ href: "/login", label: "Bejelentkezés" }, { href: "/register", label: "Regisztráció" });
 }

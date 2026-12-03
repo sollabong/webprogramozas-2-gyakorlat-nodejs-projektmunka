@@ -1,10 +1,14 @@
 const router = require("express").Router();
 const main = require("../controllers/mainController");
 const auth = require("../controllers/authController");
+const contact = require("../controllers/contactController");
 const { isLoggedIn, isGuest } = require("../middleware/auth");
 
 router.get("/", main.homeIndex);
 router.get("/profil", isLoggedIn, main.profileIndex);
+
+router.get("/kapcsolat", contact.contactGet);
+router.post("/kapcsolat", contact.contactPost);
 
 router.get("/register", isGuest, auth.registerGet);
 router.post("/register", isGuest, auth.registerPost);
