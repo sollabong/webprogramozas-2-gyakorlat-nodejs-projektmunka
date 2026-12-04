@@ -23,7 +23,7 @@ npm start
 - [x] nevek + neptun kód az oldal alján
 - [x] regisztráció, belépés, kilépés, user/admin szerepkör
 - [x] főoldal
-- [ ] adatbázis menü (3 tábla, mongoose)
+- [x] adatbázis menü (3 tábla, mongoose)
 - [x] kapcsolat űrlap szerver oldali validációval, mentés db-be
 - [x] üzenetek (csak belépve, legújabb elöl, idővel)
 - [ ] diagram (chart.js)

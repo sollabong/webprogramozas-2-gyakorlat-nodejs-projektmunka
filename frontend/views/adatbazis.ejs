@@ -1,0 +1,132 @@
+<%- include("partials/header") %>
+<main class="oldal">
+    <div class="container px-4 px-lg-5">
+        <div class="text-center">
+            <h1 class="mt-0">Adatbázis</h1>
+            <hr class="divider">
+            <p class="text-muted mb-4">A Moziműsor adatbázis 3 táblája: filmek, mozik és hogy melyik filmet melyik moziban vetítik.</p>
+        </div>
+
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#filmek" type="button" role="tab">
+                    Filmek <span class="badge bg-secondary"><%= filmek.length %></span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#mozik" type="button" role="tab">
+                    Mozik <span class="badge bg-secondary"><%= mozik.length %></span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#vetitesek" type="button" role="tab">
+                    Vetítések <span class="badge bg-secondary"><%= helyek.length %></span>
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content border border-top-0 p-3 mb-4">
+            <div class="tab-pane fade show active" id="filmek" role="tabpanel">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Cím</th>
+                                <th>Műfaj</th>
+                                <th>Származás</th>
+                                <th>Hossz</th>
+                                <th>Színes</th>
+                                <th>Szinkron</th>
+                                <th>Mozik</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% for (let i = 0; i < filmek.length; i++) { %>
+                                <tr>
+                                    <td><%= filmek[i].fkod %></td>
+                                    <td><strong><%= filmek[i].filmcim %></strong></td>
+                                    <td><%= filmek[i].mufaj %></td>
+                                    <td><%= filmek[i].szarmazas %></td>
+                                    <td class="text-nowrap"><%= filmek[i].hossz %> perc</td>
+                                    <td>
+                                        <% if (filmek[i].szines) { %>
+                                            színes
+                                        <% } else { %>
+                                            fekete-fehér
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (filmek[i].szinkron == "mb") { %>
+                                            magyarul beszélő
+                                        <% } else if (filmek[i].szinkron == "fel") { %>
+                                            feliratos
+                                        <% } else { %>
+                                            <%= filmek[i].szinkron %>
+                                        <% } %>
+                                    </td>
+                                    <td><%= filmMozikSzama[filmek[i].fkod] || 0 %></td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="mozik" role="tabpanel">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Név</th>
+                                <th>Irányítószám</th>
+                                <th>Cím</th>
+                                <th>Telefon</th>
+                                <th>Filmek</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% for (let i = 0; i < mozik.length; i++) { %>
+                                <tr>
+                                    <td><%= mozik[i].moziazon %></td>
+                                    <td><strong><%= mozik[i].mozinev %></strong></td>
+                                    <td><%= mozik[i].irszam %></td>
+                                    <td><%= mozik[i].cim %></td>
+                                    <td><%= mozik[i].telefon %></td>
+                                    <td><%= moziFilmekSzama[mozik[i].moziazon] || 0 %></td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="vetitesek" role="tabpanel">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Film</th>
+                                <th>Műfaj</th>
+                                <th>Mozi</th>
+                                <th>Cím</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% for (let i = 0; i < helyek.length; i++) { %>
+                                <tr>
+                                    <td><strong><%= helyek[i].film.filmcim %></strong></td>
+                                    <td><%= helyek[i].film.mufaj %></td>
+                                    <td><%= helyek[i].mozi.mozinev %></td>
+                                    <td><%= helyek[i].mozi.irszam %> <%= helyek[i].mozi.cim %></td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<%- include("partials/footer") %>
