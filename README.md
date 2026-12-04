@@ -27,7 +27,7 @@ npm start
 - [x] kapcsolat űrlap szerver oldali validációval, mentés db-be
 - [x] üzenetek (csak belépve, legújabb elöl, idővel)
 - [x] diagram (chart.js)
-- [ ] CRUD (csak admin)
+- [x] CRUD (csak admin) - mozik
 - [x] render.com + mongodb atlas
 - [x] github, commitok mindkettőnktől
 - [ ] dokumentáció

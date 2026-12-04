@@ -1,0 +1,43 @@
+<%- include("partials/header") %>
+<main class="oldal">
+    <div class="container px-4 px-lg-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <h1 class="mt-0 text-center"><%= title %></h1>
+                <hr class="divider">
+
+                <% if (hibak.length > 0) { %>
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            <% for (let i = 0; i < hibak.length; i++) { %>
+                                <li><%= hibak[i] %></li>
+                            <% } %>
+                        </ul>
+                    </div>
+                <% } %>
+
+                <form method="post" action="<%= action %>" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label" for="mozinev">Név *</label>
+                        <input class="form-control" id="mozinev" name="mozinev" type="text" value="<%= mozi.mozinev %>">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="irszam">Irányítószám *</label>
+                        <input class="form-control" id="irszam" name="irszam" type="text" maxlength="4" value="<%= mozi.irszam %>">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="cim">Cím *</label>
+                        <input class="form-control" id="cim" name="cim" type="text" value="<%= mozi.cim %>">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label" for="telefon">Telefon</label>
+                        <input class="form-control" id="telefon" name="telefon" type="text" value="<%= mozi.telefon %>">
+                    </div>
+                    <button class="btn btn-primary" type="submit">Mentés</button>
+                    <a class="btn btn-outline-secondary" href="/admin/mozik">Mégse</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+<%- include("partials/footer") %>

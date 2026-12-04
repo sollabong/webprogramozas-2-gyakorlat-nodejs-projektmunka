@@ -8,6 +8,9 @@ if (user) {
     menu.push({ href: "/uzenetek", label: "Üzenetek" });
     menu.push({ href: "/diagram", label: "Diagram" });
 }
+if (user && user.role == "admin") {
+    menu.push({ href: "/admin/mozik", label: "Mozik kezelése" });
+}
 if (!user) {
     menu.push({ href: "/login", label: "Bejelentkezés" }, { href: "/register", label: "Regisztráció" });
 }
