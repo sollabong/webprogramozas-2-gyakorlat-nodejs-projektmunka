@@ -58,7 +58,6 @@ exports.ujPost = async (req, res) => {
         });
     }
 
-    // uj azonosito: a legnagyobb + 1
     const utolso = await Mozi.findOne().sort({ moziazon: -1 });
     let ujAzon = 1;
     if (utolso) {
@@ -123,7 +122,6 @@ exports.torol = async (req, res) => {
         req.session.flash = { type: "warning", text: "Nincs ilyen mozi." };
         return res.redirect("/admin/mozik");
     }
-    // a vetitesei is torlodnek, kulonben az adatbazis oldalon hibas sorok lennenek
     await Hely.deleteMany({ moziazon: mozi.moziazon });
     await Mozi.deleteOne({ _id: mozi._id });
     req.session.flash = { type: "success", text: "A mozi törölve: " + mozi.mozinev };

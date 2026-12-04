@@ -7,7 +7,6 @@ exports.diagramIndex = async (req, res) => {
     const mozik = await Mozi.find();
     const helyek = await Hely.find();
 
-    // filmek mufajonkent
     const mufajok = {};
     for (let i = 0; i < filmek.length; i++) {
         let mufaj = filmek[i].mufaj;
@@ -27,7 +26,6 @@ exports.diagramIndex = async (req, res) => {
     }
     mufajLista.sort((a, b) => b.db - a.db);
 
-    // szinkronos / feliratos
     let szinkronos = 0;
     let feliratos = 0;
     let egyeb = 0;
@@ -41,7 +39,6 @@ exports.diagramIndex = async (req, res) => {
         }
     }
 
-    // top 10 mozi
     const moziFilmek = {};
     for (let i = 0; i < helyek.length; i++) {
         const azon = helyek[i].moziazon;

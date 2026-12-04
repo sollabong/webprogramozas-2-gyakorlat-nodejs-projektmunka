@@ -54,10 +54,6 @@ header.masthead {
     min-height: calc(100vh - 7rem);
 }
 
-.navbar-text {
-    color: #6c757d;
-}
-
 .uzenet-szoveg {
     white-space: pre-line;
     min-width: 16rem;
