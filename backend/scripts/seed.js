@@ -15,7 +15,13 @@ function beolvas(fajlnev) {
         const mezok = sorok[i].split("\t");
         const sor = {};
         for (let j = 0; j < fejlec.length; j++) {
-            sor[fejlec[j]] = (mezok[j] || "").trim();
+            let ertek = (mezok[j] || "").trim();
+            if (ertek.startsWith('"') && ertek.endsWith('"')) {
+                ertek = ertek.slice(1, -1);
+                ertek = ertek.replace(/; /g, ", ");
+                ertek = ertek.replace(/;$/, "");
+            }
+            sor[fejlec[j]] = ertek;
         }
         eredmeny.push(sor);
     }
