@@ -4,11 +4,13 @@ const auth = require("../controllers/authController");
 const contact = require("../controllers/contactController");
 const messages = require("../controllers/messageController");
 const adatbazis = require("../controllers/adatbazisController");
+const diagram = require("../controllers/diagramController");
 const { isLoggedIn, isGuest } = require("../middleware/auth");
 
 router.get("/", main.homeIndex);
 router.get("/profil", isLoggedIn, main.profileIndex);
 router.get("/adatbazis", adatbazis.adatbazisIndex);
+router.get("/diagram", isLoggedIn, diagram.diagramIndex);
 
 router.get("/kapcsolat", contact.contactGet);
 router.post("/kapcsolat", contact.contactPost);

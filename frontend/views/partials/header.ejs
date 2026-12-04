@@ -6,6 +6,7 @@ const menu = [
 ];
 if (user) {
     menu.push({ href: "/uzenetek", label: "Üzenetek" });
+    menu.push({ href: "/diagram", label: "Diagram" });
 }
 if (!user) {
     menu.push({ href: "/login", label: "Bejelentkezés" }, { href: "/register", label: "Regisztráció" });

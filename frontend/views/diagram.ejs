@@ -1,0 +1,97 @@
+<%- include("partials/header") %>
+<main class="oldal">
+    <div class="container px-4 px-lg-5">
+        <div class="text-center">
+            <h1 class="mt-0">Diagram</h1>
+            <hr class="divider">
+            <p class="text-muted mb-4">Néhány kimutatás az adatbázisból, Chart.js-sel.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Filmek műfajonként</h5>
+                        <div style="height: 320px;"><canvas id="mufajChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Szinkronos vagy feliratos?</h5>
+                        <div style="height: 320px;"><canvas id="szinkronChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Top 10 mozi (vetített filmek száma)</h5>
+                        <div style="height: 320px;"><canvas id="moziChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    const mufajNevek = <%- JSON.stringify(mufajNevek) %>;
+    const mufajDb = <%- JSON.stringify(mufajDb) %>;
+    const szinkron = <%- JSON.stringify(szinkron) %>;
+    const topMoziNevek = <%- JSON.stringify(topMoziNevek) %>;
+    const topMoziDb = <%- JSON.stringify(topMoziDb) %>;
+
+    new Chart(document.getElementById("mufajChart"), {
+        type: "bar",
+        data: {
+            labels: mufajNevek,
+            datasets: [{
+                label: "Filmek száma",
+                data: mufajDb,
+                backgroundColor: "#b3202a"
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+
+    new Chart(document.getElementById("szinkronChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["magyarul beszélő", "feliratos", "nincs megadva / egyéb"],
+            datasets: [{
+                data: szinkron,
+                backgroundColor: ["#b3202a", "#f4623a", "#6c757d"]
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } }
+        }
+    });
+
+    new Chart(document.getElementById("moziChart"), {
+        type: "bar",
+        data: {
+            labels: topMoziNevek,
+            datasets: [{
+                label: "Filmek",
+                data: topMoziDb,
+                backgroundColor: "#212529"
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            indexAxis: "y",
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+</script>
+<%- include("partials/footer") %>

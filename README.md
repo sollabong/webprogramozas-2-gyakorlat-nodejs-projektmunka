@@ -26,7 +26,7 @@ npm start
 - [x] adatbázis menü (3 tábla, mongoose)
 - [x] kapcsolat űrlap szerver oldali validációval, mentés db-be
 - [x] üzenetek (csak belépve, legújabb elöl, idővel)
-- [ ] diagram (chart.js)
+- [x] diagram (chart.js)
 - [ ] CRUD (csak admin)
 - [x] render.com + mongodb atlas
 - [x] github, commitok mindkettőnktől
